@@ -11,7 +11,9 @@
   <header>
     <div class="brand"><img src="icon.svg" alt=""><div><strong>简填</strong><span>PROFILE STUDIO</span></div></div>
     <div class="actions">
-      <label class="upload">↑ 导入 Word 简历<input id="resumeFile" type="file" accept=".docx,.txt"></label>
+      <span id="aiImportHint" class="import-hint"></span>
+      <label class="upload">↑ 导入简历 / 资料<input id="resumeFile" type="file"></label>
+      <label class="upload">↑ 上传补充资料（可多选）<input id="extraFiles" type="file" multiple></label>
       <button id="save" class="primary">保存资料</button>
     </div>
   </header>
@@ -28,20 +30,29 @@
   <div id="status" class="hint hidden"></div>
 
   <section class="settings-box">
-    <div class="section-title"><span>AI</span><h2>DeepSeek 智能识别</h2></div>
+    <div class="section-title"><span>AI</span><h2>DeepSeek 智能识别（可选）</h2></div>
     <div class="settings-grid">
-      <label class="field"><input id="aiEnabled" type="checkbox"><b>启用 AI 解析与字段匹配</b><small>推荐：识别率明显更高</small></label>
-      <div class="field"><label for="aiKey">API Key</label><input id="aiKey" type="password" placeholder="sk-..."></div>
-      <div class="field"><label for="aiModel">模型</label><input id="aiModel" type="text" value="deepseek-v4-pro"></div>
+      <label class="field"><input id="aiEnabled" type="checkbox"><b>启用 AI 解析与字段匹配</b><small>关闭时完全本地运行，不联网</small></label>
+      <div class="field"><label for="aiKey">API Key</label><input id="aiKey" type="password" placeholder="sk-..." autocomplete="off"></div>
+      <div class="field"><label for="aiModel">模型</label><input id="aiModel" type="text" value="deepseek-chat"></div>
     </div>
+    <div class="settings-options">
+      <label class="field inline"><input id="aiSessionOnly" type="checkbox"><span>API Key 仅本次浏览器会话保存（关闭浏览器后失效）</span></label>
+      <label class="field inline"><input id="aiPreview" type="checkbox"><span>自动填充前先预览将要写入的字段</span></label>
+      <button id="testAi" type="button" class="secondary">测试 AI 连接</button>
+    </div>
+    <p class="ai-note">开启 AI 后：导入简历会把简历文本发送给 DeepSeek；自动填充时只发送页面字段标签、控件类型和资料值，不会发送 Cookie、密码或整页 HTML。AI 只做“字段 → 资料”的匹配映射，不会编造资料内容。</p>
   </section>
 
   <form id="form">
-    <section><div class="section-title"><span>01</span><h2>基础信息</h2></div><div class="form-grid" id="basic"></div></section>
-    <section><div class="section-title"><span>02</span><h2>经历与能力</h2></div><div class="form-grid" id="experience"></div></section>
+    <section><div class="section-title"><span>01</span><h2>基础信息</h2></div><div class="form-grid" id="infoBasic"></div></section>
+    <section><div class="section-title"><span>02</span><h2>教育背景</h2></div><div class="form-grid" id="infoEducation"></div></section>
+    <section><div class="section-title"><span>03</span><h2>求职意向</h2></div><div class="form-grid" id="infoIntention"></div></section>
+    <section><div class="section-title"><span>04</span><h2>其他信息</h2></div><div class="form-grid" id="infoOther"></div></section>
+    <section><div class="section-title"><span>05</span><h2>结构化经历（用于逐条填写网申表格）</h2></div><div id="entries"></div></section>
   </form>
 
-  <footer>简填 v2.0.0 · 支持 Chrome / Edge · 提交前请逐项检查</footer>
+  <footer>简填 v2.1.0 · 支持 Chrome / Edge · 提交前请逐项检查</footer>
 </main>
 <script src="storage.js"></script>
 <script src="vendor/jszip.min.js"></script>

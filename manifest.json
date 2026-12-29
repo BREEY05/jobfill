@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "简填 · 网申助手",
-  "version": "2.0.0",
-  "description": "Word简历导入解析 + AI识别网申字段，辅助一键填写招聘表单。",
+  "version": "2.1.0",
+  "description": "Word简历导入解析 + 结构化经历 + AI识别网申字段，辅助一键填写招聘表单。",
   "permissions": ["storage", "activeTab", "scripting"],
   "host_permissions": ["http://*/*", "https://*/*", "https://api.deepseek.com/*"],
   "background": { "service_worker": "background.js" },
